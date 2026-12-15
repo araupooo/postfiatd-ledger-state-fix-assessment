@@ -1,0 +1,35 @@
+case=fix-single-page-stale-links result=ACCEPT repaired pages=1
+case=repeat-fix-idempotent result=REJECT tecFAILED_PROCESSING
+case=fix-multi-page-broken result=ACCEPT repaired pages=3
+case=healthy-multi-page-noop result=REJECT tecFAILED_PROCESSING
+case=no-pages-noop result=REJECT tecFAILED_PROCESSING
+case=malformed-fix-type result=REJECT tefINVALID_LEDGER_FIX_TYPE
+case=missing-owner-field result=REJECT temINVALID
+case=missing-owner-account result=REJECT tecOBJECT_NOT_FOUND
+case=third-party-submits-fix result=ACCEPT repaired pages=1
+case=fee-below-owner-reserve result=REJECT fee-below-owner-reserve
+case=amendment-gating-modelled result=ACCEPT no-checkExtraFeatures-modelled
+case=pseudo-account-owner-modelled result=ACCEPT owner-account-check-modelled
+case=account-deletion-interaction-modelled result=ACCEPT deleted-owner-not-found-modelled
+case=resource-exhaustion-1000-pages result=ACCEPT repaired pages=1000
+case=repair-preserves-token-entries-modelled result=ACCEPT links-only-modelled
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=c766ade219766bc44643cae05c02cdc855a0257d72f897243e9fe01e28475b1a actual=d3748befe76dbf5ce3af3aefce683f04d1ff1db003b870dec28dbf6b8bd30cd9 result=ABORT before-regeneration
+result case=account-deletion-interaction-modelled final=ACCEPT deleted-owner-not-found-modelled
+result case=amendment-gating-modelled final=ACCEPT no-checkExtraFeatures-modelled
+result case=fee-below-owner-reserve final=REJECT fee-below-owner-reserve
+result case=fix-multi-page-broken final=ACCEPT repaired pages=3
+result case=fix-single-page-stale-links final=ACCEPT repaired pages=1
+result case=healthy-multi-page-noop final=REJECT tecFAILED_PROCESSING
+result case=malformed-fix-type final=REJECT tefINVALID_LEDGER_FIX_TYPE
+result case=manifest-tamper final=ABORT before-regeneration
+result case=missing-owner-account final=REJECT tecOBJECT_NOT_FOUND
+result case=missing-owner-field final=REJECT temINVALID
+result case=no-pages-noop final=REJECT tecFAILED_PROCESSING
+result case=pseudo-account-owner-modelled final=ACCEPT owner-account-check-modelled
+result case=repair-preserves-token-entries-modelled final=ACCEPT links-only-modelled
+result case=repeat-fix-idempotent final=REJECT tecFAILED_PROCESSING
+result case=resource-exhaustion-1000-pages final=ACCEPT repaired pages=1000
+result case=shrunk-manifest final=ABORT before-regeneration
+result case=third-party-submits-fix final=ACCEPT repaired pages=1
+harness=PASS
